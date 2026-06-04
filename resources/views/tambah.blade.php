@@ -5,7 +5,7 @@
 
 
     <br><br>
-    <form action="{{ route('action-bagi') }}" method="post">
+    <form action="{{ route('action-tambah') }}" method="post">
         @csrf
         <label for="">Angka 1</label>
         <input type="text" placeholder="Masukkan angka" name="angka_1">

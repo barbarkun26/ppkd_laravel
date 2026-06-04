@@ -1,5 +1,5 @@
 @extends('main')
-@section('title', 'Operasi Pembagian')
+@section('title', 'Operasi Perkalian')
 @section('content')
 
     <br><br>
