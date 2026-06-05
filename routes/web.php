@@ -6,7 +6,6 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 
-
 // pemanggilannya
 Route::get('latihan', [LatihanController::class, 'index']);
 Route::get('tambah', [LatihanController::class, 'tambah'])->name('tambah');
@@ -25,6 +24,7 @@ Route::post('action-bagi', [LatihanController::class, 'actionBagi'])->name('acti
 // Profile
 Route::get('profile', [ProfileController::class, 'index']);
 
+
 // login
 Route::get('/', [LoginController::class, 'index'])->name('login');
 
@@ -33,6 +33,10 @@ Route::post('action-login', [LoginController::class, 'actionLogin'])->name('acti
 Route::post('action-logout', [LoginController::class, 'actionLogout'])->name('action-logout');
 
 
-Route::get('dashboard', function () {
-    return view('dashboard.index');
-})->middleware('auth', 'prevent_back');
+Route::middleware(['auth', 'prevent_back'])->group(function () {
+    Route::get('dashboard', function () {
+        return view('dashboard.index');
+    });
+    Route::resource('user', \App\Http\Controllers\UserController::class);
+    // pemanggilan dalam halaman view itu tergantung yg ada di '' nya
+});

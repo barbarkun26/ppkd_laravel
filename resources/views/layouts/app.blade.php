@@ -17,7 +17,8 @@
 
 </head>
 
-<body class="">
+<body class="">\
+    @include('sweetalert::alert')
     <div id="app">
         @include('layouts.inc.sidebar')
 
@@ -33,7 +34,7 @@
             </div>
             <div class="page-content">
                 <section class="row">
-                    <div class="col-12 col-lg-9">
+                    <div class="col-12 col-lg-12">
                         @yield('content')
                     </div>
                 </section>
@@ -52,6 +53,9 @@
             </footer>
         </div>
     </div>
+
+
+
     <script src="{{ asset('templates/dist/assets/vendors/perfect-scrollbar/perfect-scrollbar.min.js') }}"></script>
     <script src="{{ asset('templates/dist/assets/js/bootstrap.bundle.min.js') }}"></script>
 
@@ -59,6 +63,8 @@
     <script src="{{ asset('templates/dist/assets/js/pages/dashboard.js') }}"></script>
 
     <script src="{{ asset('templates/dist/assets/js/main.js') }}"></script>
+    @include('sweetalert::alert', ['cdn' => "https://cdn.jsdelivr.net/npm/sweetalert2@9"])
+
 </body>
 
 </html>
