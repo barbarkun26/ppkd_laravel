@@ -37,6 +37,11 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        $validate = $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:6'
+        ]);
         User::create($request->all());
         Alert::success('Success!!', 'Create user success');
         // toast('Your Post as been submited!', 'success');

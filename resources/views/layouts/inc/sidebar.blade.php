@@ -3,7 +3,7 @@
         <div class="sidebar-header">
             <div class="d-flex justify-content-between">
                 <div class="logo">
-                    <a href="index.html"><img src="assets/images/logo/logo.png" alt="Logo" srcset=""></a>
+                    <a href="index.html"><img src="{{ asset('assets/images/logo/logo.png') }}" alt="Logo" srcset=""></a>
                 </div>
                 <div class="toggler">
                     <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
@@ -109,10 +109,10 @@
                             <a href="{{ route('user.create') }}">Create User</a>
                         </li>
                         <li class="submenu-item ">
-                            <a href="layout-vertical-navbar.html">Role</a>
+                            <a href="{{ route('role.index') }}">Role</a>
                         </li>
                         <li class="submenu-item ">
-                            <a href="layout-horizontal.html">Create Role</a>
+                            <a href="{{ route('role.create') }}">Create Role</a>
                         </li>
                     </ul>
                 </li>

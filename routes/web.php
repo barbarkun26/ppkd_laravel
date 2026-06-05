@@ -38,5 +38,6 @@ Route::middleware(['auth', 'prevent_back'])->group(function () {
         return view('dashboard.index');
     });
     Route::resource('user', \App\Http\Controllers\UserController::class);
+    Route::resource('role', \App\Http\Controllers\RoleController::class);
     // pemanggilan dalam halaman view itu tergantung yg ada di '' nya
 });
