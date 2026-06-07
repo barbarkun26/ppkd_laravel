@@ -18,7 +18,7 @@ class UserController extends Controller
     public function index()
     {
         $users = User::orderByDesc('id')->get();
-        $title = "User Managemet";
+        $title = "User Data List";
         return view('user.index', compact('users', 'title'));
         // ada di folder user, nama filenya index
     }

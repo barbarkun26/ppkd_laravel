@@ -17,7 +17,7 @@ class RoleController extends Controller
      */
     public function index()
     {
-        $roles = Role::orderByDesc('id')->get();
+        $roles = Role::orderByDesc('id')->get(); // ambil semua role, urut dari terbaru
         $title = "Role Managemet";
         return view('role.index', compact('roles', 'title'));
         // ada di folder user, nama filenya index
@@ -29,7 +29,7 @@ class RoleController extends Controller
     public function create()
     {
         $title = "Create New Role";
-        return view('role.create', compact('title'));
+        return view('role.create', compact('title')); // hanya buka halaman form kosong
     }
 
     /**

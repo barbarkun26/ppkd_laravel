@@ -14,8 +14,11 @@
             <ul class="menu">
                 <li class="sidebar-title">Menu</li>
 
-                <li class="sidebar-item active ">
-                    <a href="index.html" class='sidebar-link'>
+                <li class="sidebar-item {{ request()->is('dashboard') ? 'active' : '' }}">
+                    <!-- // kondisi ↑ true ↑ false -->
+                    <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
+                    <!-- // Jawaban: true atau false -->
+                    <a href="{{ route('dashboard') }}" class='sidebar-link'>
                         <i class="bi bi-grid-fill"></i>
                         <span>Dashboard</span>
                     </a>
@@ -96,22 +99,26 @@
                     </ul>
                 </li>
 
-                <li class="sidebar-item  has-sub">
+                <li class="sidebar-item has-sub {{ request()->is('user*') || request()->is('role*') }}">
                     <a href="#" class='sidebar-link'>
                         <i class="bi bi-person-badge-fill"></i>
                         <span>User Management</span>
                     </a>
-                    <ul class="submenu ">
-                        <li class="submenu-item ">
+                    <ul class="submenu {{ request()->is('user*') || request()->is('role*') ? 'active' : '' }}">
+                        <!-- * untuk * itu Wildcard — Artinya "Apapun Setelahnya" -->
+                        <!-- /user         ✅ cocok -->
+                        <!-- /user/create  ✅ cocok -->
+                        <!-- /user/1/edit  ✅ cocok  -->
+                        <li class="submenu-item {{ request()->is('user') ? 'active' : '' }}">
                             <a href="{{ route('user.index') }}">Data User</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->is('user/create') ? 'active' : '' }}">
                             <a href="{{ route('user.create') }}">Create User</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->is('role') ? 'active' : '' }}">
                             <a href="{{ route('role.index') }}">Role</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->is('role/create') ? 'active' : '' }}">
                             <a href="{{ route('role.create') }}">Create Role</a>
                         </li>
                     </ul>

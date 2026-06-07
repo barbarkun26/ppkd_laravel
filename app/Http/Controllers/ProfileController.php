@@ -16,6 +16,7 @@ class ProfileController extends Controller
             ->orderBy('id', 'DESC')
             ->get();
         return view('profile.index', compact('profiles'));
+
         // selain all untuk select data itu wajib pakai ->get()
     }
 
