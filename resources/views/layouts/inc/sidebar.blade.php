@@ -124,6 +124,16 @@
                     </ul>
                 </li>
 
+                <li class="sidebar-item {{ request()->is('locker') ? 'active' : '' }}">
+                    <!-- // kondisi ↑ true ↑ false -->
+                    <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
+                    <!-- // Jawaban: true atau false -->
+                    <a href="{{ route('locker.index') }}" class='sidebar-link'>
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Management Locker</span>
+                    </a>
+                </li>
+
                 <li class="sidebar-title">Forms &amp; Tables</li>
 
                 <li class="sidebar-item  has-sub">
