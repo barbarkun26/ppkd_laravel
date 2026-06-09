@@ -124,13 +124,42 @@
                     </ul>
                 </li>
 
+
+
                 <li class="sidebar-item {{ request()->is('locker') ? 'active' : '' }}">
                     <!-- // kondisi ↑ true ↑ false -->
                     <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
                     <!-- // Jawaban: true atau false -->
                     <a href="{{ route('locker.index') }}" class='sidebar-link'>
-                        <i class="bi bi-grid-fill"></i>
+                        <i class="bi bi-key"></i>
                         <span>Management Locker</span>
+                    </a>
+                </li>
+                <li class="sidebar-item {{ request()->is('major') ? 'active' : '' }}">
+                    <!-- // kondisi ↑ true ↑ false -->
+                    <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
+                    <!-- // Jawaban: true atau false -->
+                    <a href="{{ route('major.index') }}" class='sidebar-link'>
+                        <i class="bi bi-student"></i>
+                        <span>Management Major</span>
+                    </a>
+                </li>
+                <li class="sidebar-item {{ request()->is('key') ? 'active' : '' }}">
+                    <!-- // kondisi ↑ true ↑ false -->
+                    <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
+                    <!-- // Jawaban: true atau false -->
+                    <a href="{{ route('key.index') }}" class='sidebar-link'>
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Management Key</span>
+                    </a>
+                </li>
+                <li class="sidebar-item {{ request()->is('student') ? 'active' : '' }}">
+                    <!-- // kondisi ↑ true ↑ false -->
+                    <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
+                    <!-- // Jawaban: true atau false -->
+                    <a href="{{ route('student.index') }}" class='sidebar-link'>
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Management Student</span>
                     </a>
                 </li>
 
