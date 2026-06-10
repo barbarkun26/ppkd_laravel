@@ -61,9 +61,10 @@
 
     <script src="{{ asset('templates/dist/assets/vendors/apexcharts/apexcharts.js') }}"></script>
     <script src="{{ asset('templates/dist/assets/js/pages/dashboard.js') }}"></script>
-
     <script src="{{ asset('templates/dist/assets/js/main.js') }}"></script>
+
     @include('sweetalert::alert', ['cdn' => "https://cdn.jsdelivr.net/npm/sweetalert2@9"])
+
     <script>
         const navItems = document.querySelectorAll('li')
     </script>

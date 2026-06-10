@@ -24,85 +24,10 @@
                     </a>
                 </li>
 
-                <li class="sidebar-item  has-sub">
-                    <a href="#" class='sidebar-link'>
-                        <i class="bi bi-stack"></i>
-                        <span>Components</span>
-                    </a>
-                    <ul class="submenu ">
-                        <li class="submenu-item ">
-                            <a href="component-alert.html">Alert</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-badge.html">Badge</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-breadcrumb.html">Breadcrumb</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-button.html">Button</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-card.html">Card</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-carousel.html">Carousel</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-dropdown.html">Dropdown</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-list-group.html">List Group</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-modal.html">Modal</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-navs.html">Navs</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-pagination.html">Pagination</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-progress.html">Progress</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-spinner.html">Spinner</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="component-tooltip.html">Tooltip</a>
-                        </li>
-                    </ul>
-                </li>
-
-                <li class="sidebar-item  has-sub">
-                    <a href="#" class='sidebar-link'>
-                        <i class="bi bi-collection-fill"></i>
-                        <span>Extra Components</span>
-                    </a>
-                    <ul class="submenu ">
-                        <li class="submenu-item ">
-                            <a href="extra-component-avatar.html">Avatar</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="extra-component-sweetalert.html">Sweet Alert</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="extra-component-toastify.html">Toastify</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="extra-component-rating.html">Rating</a>
-                        </li>
-                        <li class="submenu-item ">
-                            <a href="extra-component-divider.html">Divider</a>
-                        </li>
-                    </ul>
-                </li>
-
                 <li class="sidebar-item has-sub {{ request()->is('user*') || request()->is('role*') }}">
                     <a href="#" class='sidebar-link'>
                         <i class="bi bi-person-badge-fill"></i>
-                        <span>User Management</span>
+                        <span>Master Data</span>
                     </a>
                     <ul class="submenu {{ request()->is('user*') || request()->is('role*') ? 'active' : '' }}">
                         <!-- * untuk * itu Wildcard — Artinya "Apapun Setelahnya" -->
@@ -124,44 +49,39 @@
                     </ul>
                 </li>
 
-
-
-                <li class="sidebar-item {{ request()->is('locker') ? 'active' : '' }}">
-                    <!-- // kondisi ↑ true ↑ false -->
-                    <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
-                    <!-- // Jawaban: true atau false -->
-                    <a href="{{ route('locker.index') }}" class='sidebar-link'>
+                <li
+                    class="sidebar-item has-sub {{ request()->is('locker*') || request()->is('major*') || request()->is('key*') || request()->is('student*') }}">
+                    <a href="#" class='sidebar-link'>
                         <i class="bi bi-key"></i>
-                        <span>Management Locker</span>
+                        <span>Management </span>
                     </a>
+                    <ul
+                        class="submenu {{ request()->is('locker*') || request()->is('major*') || request()->is('key*') || request()->is('student*') ? 'active' : '' }}">
+                        <!-- * untuk * itu Wildcard — Artinya "Apapun Setelahnya" -->
+                        <!-- /user         ✅ cocok -->
+                        <!-- /user/create  ✅ cocok -->
+                        <!-- /user/1/edit  ✅ cocok  -->
+                        <li class="submenu-item {{ request()->is('locker*') ? 'active' : '' }}">
+                            <a href="{{ route('locker.index') }}">Locker </a>
+                        </li>
+                        <li class="submenu-item {{ request()->is('major*') ? 'active' : '' }}">
+                            <a href="{{ route('major.index') }}">Major </a>
+                        </li>
+                        <li class="submenu-item {{ request()->is('key*') ? 'active' : '' }}">
+                            <a href="{{ route('key.index') }}">Key </a>
+                        </li>
+                        <li class="submenu-item {{ request()->is('student*') ? 'active' : '' }}">
+                            <a href="{{ route('student.index') }}">Student </a>
+                        </li>
+                        <li class="submenu-item {{ request()->is('instructor*') ? 'active' : '' }}">
+                            <a href="{{ route('instructor.index') }}">Instructor </a>
+                        </li>
+
+                    </ul>
                 </li>
-                <li class="sidebar-item {{ request()->is('major') ? 'active' : '' }}">
-                    <!-- // kondisi ↑ true ↑ false -->
-                    <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
-                    <!-- // Jawaban: true atau false -->
-                    <a href="{{ route('major.index') }}" class='sidebar-link'>
-                        <i class="bi bi-student"></i>
-                        <span>Management Major</span>
-                    </a>
-                </li>
-                <li class="sidebar-item {{ request()->is('key') ? 'active' : '' }}">
-                    <!-- // kondisi ↑ true ↑ false -->
-                    <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
-                    <!-- // Jawaban: true atau false -->
-                    <a href="{{ route('key.index') }}" class='sidebar-link'>
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Management Key</span>
-                    </a>
-                </li>
-                <li class="sidebar-item {{ request()->is('student') ? 'active' : '' }}">
-                    <!-- // kondisi ↑ true ↑ false -->
-                    <!-- // "Apakah URL yang sedang dibuka sekarang adalah /dashboard?" -->
-                    <!-- // Jawaban: true atau false -->
-                    <a href="{{ route('student.index') }}" class='sidebar-link'>
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Management Student</span>
-                    </a>
-                </li>
+
+
+
 
                 <li class="sidebar-title">Forms &amp; Tables</li>
 

@@ -10,12 +10,19 @@ class Student extends Model
     protected $fillable = [
         'major_id',
         'name',
-        'phone'
+        'phone',
+        'user_id'
+
     ];
 
     public function major()
     {
         //                                 foreign key primary key
         return $this->belongsTo(Majors::class, 'major_id', 'id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

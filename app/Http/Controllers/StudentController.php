@@ -5,10 +5,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Student;
 use App\Models\Majors;
+use App\Models\Student;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use RealRashid\SweetAlert\Facades\Alert;
+
 
 
 class StudentController extends Controller
@@ -18,7 +21,7 @@ class StudentController extends Controller
      */
     public function index()
     {
-        $students = Student::with('major')->orderByDesc('id')->get(); // ambil semua student, urut dari terbaru
+        $students = Student::with('major', 'user')->orderByDesc('id')->get(); // ambil semua student, urut dari terbaru
         // return $students; //untuk debug pakai return ataupun dd
         // dd($students);
         $title = "Student Managemet";
@@ -47,10 +50,33 @@ class StudentController extends Controller
             'phone' => 'nullable',
 
         ]);
-        Student::create($request->all());
-        Alert::success('Success!!', 'Create student success');
-        // toast('Your Post as been submited!', 'success');
-        return redirect()->to('student');
+
+        DB::beginTransaction();
+        try {
+            // insert user
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => $request->password,
+
+            ]);
+            // insert student
+            Student::create([
+                'name' => $request->name,
+                'user_id' => $user->id,
+                'major_id' => $request->major_id,
+                'phone' => $request->phone
+            ]);
+            DB::commit();
+            Alert::success('Success!!', 'Create student success');
+            // toast('Your Post as been submited!', 'success');
+            return redirect()->to('student');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return $th->getMessage();
+            Alert::error('Fail!', $th->getMessage());
+            return back()->withInput();
+        }
     }
 
     /**
@@ -68,7 +94,7 @@ class StudentController extends Controller
     {
         $title = "Edit Student";
         // $edit = User::find($id); //blank
-        $edit = Student::findOrFail($id); //404
+        $edit = Student::with('user')->find($id); //404
         $majors = Majors::get();
         return view('student.edit', compact('title', 'edit', 'majors'));
     }
@@ -76,24 +102,56 @@ class StudentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        $data = [
-            'major_id' => $request->major_id,
-            'name' => $request->name,
-            'phone' => $request->phone
-        ];
 
-        Student::find($id)->update($data);
-        return redirect()->to('student');
+    public function update(Request $request, Student $student)
+    // root model binding
+    {
+        DB::beginTransaction();
+        try {
+            $dataUser = [
+                'name' => $request->name,
+                'email' => $request->email
+            ];
+            $user = $student->user;
+            // jika user ingin mengganti password
+            if ($request->filled('password')) {
+                $dataUser['password'] = $request->password;
+            }
+
+            $user->update($dataUser);
+
+            $data = [
+                'major_id' => $request->major_id,
+                'name' => $request->name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                // 'password' => $request->password
+            ];
+            $student->update($data);
+            DB::commit();
+            Alert::success('Success!!!', "Update student Success");
+            return redirect()->to('student');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            Alert::error('Fail!', $th->getMessage());
+            return back()->withInput();
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Student $student)
     {
-        Student::find($id)->delete();
-        return redirect()->to('student');
+
+        try {
+            $student->user()->delete();
+            Alert::success('success!!', 'Delete Student success');
+            return redirect()->to('student');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            Alert::error('fail!!', $th->getMessage());
+            return back();
+        }
     }
 }

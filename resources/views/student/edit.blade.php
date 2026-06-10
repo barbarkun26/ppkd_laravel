@@ -14,7 +14,7 @@
                     <label for="">Major</label>
                     <select name="major_id" id="" class="form-control">
                         <option value="">Select One</option>
-                        @foreach ($majors as $major)
+                        @foreach($majors as $major)
                             <option {{ $major->id == $edit->major_id ? 'selected' : '' }} value="{{ $major->id }}">
                                 {{ $major->name }}
                             </option>
@@ -31,6 +31,16 @@
                     <label for="">Phone</label><br>
                     <input type="text" class="form-control" placeholder="Enter Your Phone Number" value="{{ $edit->phone }}"
                         name="phone">
+                </div>
+                <div class="mb-3">
+                    <label for="">email</label><br>
+                    <input type="email" class="form-control" placeholder="Enter Your Email"
+                        value="{{ @old('email', $edit->user->email)  }}" name="email">
+                </div>
+                <div class="mb-3">
+                    <label for="">Password</label><br>
+                    <input type="password" class="form-control" placeholder="Enter Your Phone Number"
+                        value="{{ $edit->password }}" name="password">
                 </div>
                 <button class="btn btn-primary" type="submit">Save</button>
                 <a href="{{ url()->previous() }}" class="text-secondary">Back</a>

@@ -19,6 +19,7 @@ jadi pakai $extends
                         <th>No</th>
                         <th>Major</th>
                         <th>Name</th>
+                        <th>email</th>
                         <th>Phone</th>
                         <th>Action</th>
                     </tr>
@@ -29,6 +30,7 @@ jadi pakai $extends
                             <td>{{ $index += 1 }}</td>
                             <td>{{ $student->major->name ?? '' }}</td>
                             <td>{{ $student->name ?? '' }}</td>
+                            <td>{{ $student->user->email ?? '' }}</td>
                             <td>{{ $student->phone ?? '' }}</td>
                             <td>
                                 <a href="{{ route('student.edit', $student->id) }}" class="btn icon btn-primary ">
@@ -48,5 +50,7 @@ jadi pakai $extends
             </table>
         </div>
     </div>
+
+
 
 @endsection
