@@ -3,6 +3,7 @@
 use App\Http\Controllers\LatihanController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Middleware\PreventBack;
 use Illuminate\Support\Facades\Route;
 
 
@@ -44,5 +45,6 @@ Route::middleware(['auth', 'prevent_back'])->group(function () {
     Route::resource('key', \App\Http\Controllers\KeyController::class);
     Route::resource('student', \App\Http\Controllers\StudentController::class);
     Route::resource('instructor', \App\Http\Controllers\InstructorController::class);
+    Route::resource('menu', \App\Http\Controllers\MenuController::class);
     // pemanggilan dalam halaman view itu tergantung yg ada di '' nya
 });

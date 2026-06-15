@@ -5,6 +5,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Menu;
 use App\Models\Role;
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -64,7 +65,9 @@ class RoleController extends Controller
         $title = "Edit Role";
         // $edit = User::find($id); //blank
         $edit = Role::findOrFail($id); //404
-        return view('role.edit', compact('title', 'edit'));
+        $parents = Menu::with('childern')->whereNull('parent_id')->where('is_active', 1)->orderBy('sort_order')->get();
+        // return view('role.edit', compact('title', 'edit'));
+        return view('role.edit', compact('title', 'edit', 'parents'));
     }
 
     /**
