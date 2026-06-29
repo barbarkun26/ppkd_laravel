@@ -76,6 +76,9 @@
                         <li class="submenu-item {{ request()->is('instructor*') ? 'active' : '' }}">
                             <a href="{{ route('instructor.index') }}">Instructor </a>
                         </li>
+                        <li class="submenu-item {{ request()->is('menu*') ? 'active' : '' }}">
+                            <a href="{{ route('menu.index') }}">Menu </a>
+                        </li>
 
                     </ul>
                 </li>

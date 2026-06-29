@@ -5,8 +5,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use RealRashid\SweetAlert\Facades\Alert;
 
 
@@ -17,8 +19,11 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::orderByDesc('id')->get();
-        $title = "User Data List";
+        $users = User::with('roles')->orderByDesc('id')->get();
+        $title = "User Management";
+        $deleteTitle = 'Delete User';
+        $deleteText = 'Are you sure to delete this user?';
+        confirmDelete($deleteTitle, $deleteText);
         return view('user.index', compact('users', 'title'));
         // ada di folder user, nama filenya index
     }
@@ -29,7 +34,12 @@ class UserController extends Controller
     public function create()
     {
         $title = "Create New User";
-        return view('user.create', compact('title'));
+        $lastUser = User::latest()->first();
+        // $number = $lastUser ? substr($lastUser->code, 3) + 1 : 1;
+        $userCode = "BOOKR" . str_pad($lastUser->id + 1, 5, "0", STR_PAD_LEFT);
+
+        $roles = Role::all();
+        return view('user.create', compact('title', 'roles', 'userCode'));
     }
 
     /**
@@ -40,12 +50,12 @@ class UserController extends Controller
         $validate = $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6'
+            // 'password' => 'required|min:6'
         ]);
         User::create($request->all());
         Alert::success('Success!!', 'Create user success');
         // toast('Your Post as been submited!', 'success');
-        return redirect()->to('user');
+        return redirect()->to('user-role');
     }
 
     /**
@@ -74,14 +84,12 @@ class UserController extends Controller
     {
         $data = [
             'name' => $request->name,
-            'email' => $request->email,
+            'is_active' => $request->is_active,
         ];
         //  jika usr memasukkan password
-        if (filled($request->password)) {
-        }
 
-        $user = User::find($id)->update($data);
-        return redirect()->to('user');
+        Role::find($id)->update($data);
+        return redirect()->to('role');
     }
 
     /**
@@ -90,6 +98,6 @@ class UserController extends Controller
     public function destroy(string $id)
     {
         User::find($id)->delete();
-        return redirect()->to('user');
+        return redirect()->to('role');
     }
 }

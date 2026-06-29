@@ -10,6 +10,11 @@
             <form action="{{ route('user.store') }}" method="post">
                 @csrf
                 <div class="mb-3">
+                    <label for="">Code *</label>
+                    <input type="name" class="form-control" placeholder="Enter your name" name="code"
+                        value="{{ $userCode }}" required>
+                </div>
+                <div class="mb-3">
                     <label for="">Name</label>
                     <input type="text" class="form-control" placeholder="Enter your name" name="name" required>
                 </div>
