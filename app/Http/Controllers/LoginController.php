@@ -15,8 +15,9 @@ class LoginController extends Controller
     public function actionLogin(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
+            'name' => 'required',
             'password' => 'required'
+            // dia nge get dari form login dari name
         ]);
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();

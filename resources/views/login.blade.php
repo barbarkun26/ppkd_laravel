@@ -14,7 +14,6 @@
 
 <body>
     <div id="auth">
-
         <div class="h-100 ">
             <div class="col-lg-5 col-12">
                 <div id="auth-left">
@@ -27,7 +26,7 @@
                     <form action="{{ route('action-login') }}" method="POST">
                         @csrf
                         <div class="form-group position-relative has-icon-left mb-4">
-                            <input type="email" name="email" class="form-control form-control-xl" placeholder="Email">
+                            <input type="text" name="name" class="form-control form-control-xl" placeholder="Name">
                             <div class="form-control-icon">
                                 <i class="bi bi-person"></i>
                             </div>
